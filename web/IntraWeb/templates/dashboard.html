@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IntraWeb internal network dashboard">
+  <title>Dashboard | IntraWeb/1.0</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="brand" href="/dashboard"><span class="brand-mark">IW</span><span>IntraWeb<span class="brand-version">/1.0</span></span></a>
+      <div class="nav-links"><a class="active" href="/dashboard">Overview</a><a href="#network">Network</a><a href="#configuration">Configuration</a></div>
+      <div class="network-pill"><span class="pulse"></span> Internal network</div>
+    </nav>
+
+    <main>
+      <section class="hero section-grid">
+        <div>
+          <p class="eyebrow">Operations center <span>•</span> Thursday, 27 August 2026</p>
+          <h1>Good morning, Alex.</h1>
+          <p class="hero-copy">A clear view of the systems keeping your workplace connected.</p>
+          <div class="employee-line"><div class="avatar">AC</div><div><strong>Alex Carter</strong><span>Network Operations · Employee #IW-2048</span></div></div>
+        </div>
+        <div class="hero-art"><img src="{{ url_for('static', filename='images/dashboard.png') }}" alt="Abstract network nodes representing connected teams"></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Network statistics">
+        <article class="stat-card accent-green"><div class="stat-top"><span>System status</span><span class="status-dot"></span></div><strong>Operational</strong><small>All core services normal</small></article>
+        <article class="stat-card accent-coral"><div class="stat-top"><span>Active users</span><span class="stat-icon">↗</span></div><strong id="active-users">--</strong><small>Across the internal network</small></article>
+        <article class="stat-card accent-yellow"><div class="stat-top"><span>Network latency</span><span class="stat-icon">⌁</span></div><strong id="network-latency">--</strong><small>Average response time</small></article>
+        <article class="stat-card accent-blue"><div class="stat-top"><span>Requests today</span><span class="stat-icon">#</span></div><strong id="request-count">--</strong><small>Tracked by this service</small></article>
+      </section>
+
+      <section class="content-grid" id="network">
+        <article class="panel network-panel"><div class="panel-heading"><div><p class="eyebrow">Live telemetry</p><h2>Network health</h2></div><span class="live-label"><span class="pulse"></span> Live</span></div><div class="health-row"><div class="health-score">99.98<span>%</span></div><div><strong>Excellent connectivity</strong><p>Services are responding within expected thresholds.</p></div></div><div class="bar-chart" aria-label="Network health over the last seven hours"><span style="height: 58%"></span><span style="height: 74%"></span><span style="height: 66%"></span><span style="height: 84%"></span><span style="height: 77%"></span><span style="height: 92%"></span><span style="height: 88%"></span><span style="height: 96%"></span></div><div class="chart-labels"><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>Now</span></div></article>
+        <article class="panel time-panel"><p class="eyebrow">Local time</p><div class="clock" id="current-time">--:--</div><p id="current-date">Synchronizing with server...</p><div class="time-rule"></div><div class="timezone"><span class="timezone-icon">◷</span><span><strong>Eastern Time</strong><small>UTC−04:00</small></span></div></article>
+      </section>
+
+      <section class="config-section" id="configuration"><div class="section-heading"><div><p class="eyebrow">For your assignment</p><h2>HTTP Configuration</h2></div><span class="internal-badge">Demo configuration</span></div><div class="config-grid"><div><span>Server</span><strong>IntraWeb/1.0</strong></div><div><span>Static Cache</span><strong>24 Hours</strong></div><div><span>Dynamic Cache</span><strong>Disabled</strong></div><div><span>Protocol</span><strong>HTTP</strong></div><div><span>Port</span><strong>80</strong></div><div><span>Access</span><strong>Internal Network Only</strong></div></div></section>
+    </main>
+    <footer><span>IntraWeb/1.0</span><span>Internal systems · For demonstration use</span><span id="api-state">Connecting to dashboard service...</span></footer>
+  </div>
+</body>
+</html>

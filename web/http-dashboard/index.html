@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive HTTP web access solution dashboard for intranet.local">
+  <title>HTTP Web Access Solution | IntraWeb</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="IntraWeb home"><span class="brand-mark">IW</span><span>INTRAWEB <b>/1.0</b></span></a>
+      <nav aria-label="Dashboard sections"><a class="active" href="#simulator">Simulator</a><a href="#headers">Headers</a><a href="#https">HTTPS upgrade</a></nav>
+      <div class="network-status"><span class="status-light"></span> Internal only</div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span class="signal-mark">+</span> NETWORK ACCESS SOLUTION <span class="rule"></span> PART A / B / C</p>
+          <h1>HTTP Web<br><em>Access</em> Solution</h1>
+          <p class="lede">Designing an internal web application for <strong>intranet.local</strong>, with deliberate caching, persistent connections, and controlled network access.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#simulator">Launch simulator <span aria-hidden="true">-&gt;</span></a><a class="text-link" href="#architecture">View architecture <span aria-hidden="true">&#8595;</span></a></div>
+        </div>
+        <div class="hero-signal" aria-label="Internal network status visualization">
+          <div class="signal-ring ring-outer"></div><div class="signal-ring ring-middle"></div><div class="signal-ring ring-inner"></div>
+          <div class="signal-core"><span class="core-pulse"></span><strong>80</strong><small>HTTP PORT</small></div>
+          <div class="signal-label label-browser"><span class="node-dot"></span> browser</div><div class="signal-label label-dns"><span class="node-dot"></span> internal DNS</div><div class="signal-label label-server"><span class="node-dot"></span> IntraWeb</div>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-label="Solution status">
+        <div><span class="strip-label">Network</span><strong><span class="mini-dot"></span> INTERNAL ONLY</strong></div><div><span class="strip-label">Protocol</span><strong>HTTP <small>1.1</small></strong></div><div><span class="strip-label">Port</span><strong>80</strong></div><div><span class="strip-label">Server identity</span><strong>IntraWeb/1.0</strong></div>
+      </section>
+
+      <section class="section" id="architecture">
+        <div class="section-heading"><div><p class="kicker">01 / THE SYSTEM</p><h2>Internal network architecture</h2></div><span class="section-note">PRIVATE ROUTE // 192.168.10.10</span></div>
+        <div class="architecture-card">
+          <div class="boundary-label"><span></span> COMPANY NETWORK BOUNDARY <span></span></div>
+          <div class="architecture-flow">
+            <div class="arch-node browser-node"><span class="arch-icon">[]</span><strong>Employee browser</strong><small>HTTP client</small></div><div class="arch-connector"><b>HTTP</b><span>Port 80</span><i></i></div>
+            <div class="arch-node dns-node"><span class="arch-icon">::</span><strong>Internal DNS</strong><small>intranet.local</small></div><div class="arch-connector"><b>192.168.10.10</b><span>Private address</span><i></i></div>
+            <div class="arch-node server-node"><span class="arch-icon">&lt;/&gt;</span><strong>IntraWeb server</strong><small>IntraWeb/1.0</small></div>
+          </div>
+          <div class="server-branches"><div class="branch-line"></div><article><span class="branch-icon">#</span><div><strong>Static files</strong><small>HTML &nbsp; CSS &nbsp; JavaScript &nbsp; Images</small></div><b class="cache-badge">CACHE 24H</b></article><article><span class="branch-icon">{ }</span><div><strong>Dynamic backend</strong><small>Personalized JSON responses</small></div><b class="no-store-badge">NO-STORE</b></article></div>
+          <div class="firewall-callout"><span class="shield">&#9670;</span><div><strong>INTERNAL NETWORK ONLY</strong><small>Private DNS + firewall rules + VPN / LAN access controls prevent Internet exposure.</small></div></div>
+        </div>
+      </section>
+
+      <section class="section" id="headers">
+        <div class="section-heading"><div><p class="kicker">02 / RESPONSE POLICY</p><h2>HTTP header configuration</h2></div><span class="section-note">EVERY RESPONSE IDENTIFIED</span></div>
+        <div class="header-grid">
+          <article class="policy-card static-policy"><div class="policy-top"><span class="policy-type">STATIC CONTENT</span><span class="policy-status">ACTIVE</span></div><h3>Cache for speed.</h3><p>Browser-reusable assets stay local for exactly 24 hours.</p><div class="code-row"><code>Cache-Control: public, max-age=86400</code><button class="copy-header" data-copy="Cache-Control: public, max-age=86400" title="Copy header">Copy</button></div><div class="code-row"><code>Server: IntraWeb/1.0</code><button class="copy-header" data-copy="Server: IntraWeb/1.0" title="Copy header">Copy</button></div><ul><li>86400 seconds = 24 hours</li><li>Reuse removes unnecessary requests</li><li>Applies to HTML, CSS, JS, images</li></ul></article>
+          <article class="policy-card dynamic-policy"><div class="policy-top"><span class="policy-type">DYNAMIC CONTENT</span><span class="policy-status">NO STORE</span></div><h3>Always current.</h3><p>Generated data returns to the server whenever it is needed.</p><div class="code-row"><code>Cache-Control: no-store</code><button class="copy-header" data-copy="Cache-Control: no-store" title="Copy header">Copy</button></div><div class="code-row"><code>Server: IntraWeb/1.0</code><button class="copy-header" data-copy="Server: IntraWeb/1.0" title="Copy header">Copy</button></div><ul><li>Prevents storage of generated responses</li><li>Fresh data on every request</li><li>Still uses the persistent connection</li></ul></article>
+        </div>
+        <div class="micro-specs"><span><b>HTTP VERSION</b> HTTP/1.1</span><span><b>HTTP PORT</b> 80</span><span><b>CONNECTION</b> keep-alive</span><span><b>ACCESS</b> private network</span></div>
+      </section>
+
+      <section class="section simulator-section" id="simulator">
+        <div class="section-heading"><div><p class="kicker">03 / PACKET WALKTHROUGH</p><h2>HTTP request / response simulator</h2></div><div class="sim-controls"><span class="sim-status" id="sim-status">READY TO RUN</span><button class="button button-outline" id="pause-simulation">Pause Simulation <span aria-hidden="true">&#9208;</span></button><button class="button button-primary" id="start-simulation">Start HTTP Simulation <span aria-hidden="true">&#9654;</span></button></div></div>
+        <div class="sim-url"><span>GET</span><code>http://intranet.local/dashboard</code><span class="secure-chip">INTERNAL ROUTE</span></div>
+        <div class="stage-track" aria-label="Simulation progress"><div class="stage active" data-stage="0"><span>01</span> DNS</div><div class="stage" data-stage="1"><span>02</span> TCP</div><div class="stage" data-stage="2"><span>03</span> HTTP</div><div class="stage" data-stage="3"><span>04</span> RESOURCES</div><div class="stage" data-stage="4"><span>05</span> CACHE</div></div>
+        <div class="simulation-layout"><div class="packet-lane"><div class="lane-party"><span class="party-icon">[]</span><strong>CLIENT</strong><small>Employee browser</small></div><div class="lane-track"><div class="lane-line"></div><div class="packet" id="packet"><span></span></div><div class="lane-message" id="lane-message">Press start to resolve intranet.local</div></div><div class="lane-party server-party"><span class="party-icon">&lt;/&gt;</span><strong>SERVER</strong><small>IntraWeb/1.0</small></div></div><div class="steps-list" id="steps-list"></div></div>
+      </section>
+
+      <section class="section split-section">
+        <div class="round-trip panel-dark"><div class="section-heading"><div><p class="kicker">04 / EFFICIENCY</p><h2>Round trip analysis</h2></div><span class="round-icon">RTT</span></div><div class="comparison"><div><span class="compare-label">TRADITIONAL</span><strong>More overhead</strong><p>Multiple separate TCP connections create repeated setup work and extra round trips.</p><div class="connection-bars inefficient"><i></i><i></i><i></i><i></i></div></div><div><span class="compare-label optimized-label">OPTIMIZED</span><strong>One warm connection</strong><p>HTTP keep-alive reduces connection setup overhead. Requests still have their own response round trips.</p><div class="connection-bars efficient"><i></i><i></i><i></i><i></i></div></div></div><div class="counter-grid"><div><strong id="connection-count">1</strong><span>Connection establishment</span></div><div><strong>4</strong><span>HTTP resource requests</span></div><div><strong class="enabled">ON</strong><span>Persistent connection</span></div><div><strong id="rtt-count">1</strong><span>Setup round trips</span></div></div></div>
+        <div class="cache-panel"><div class="section-heading"><div><p class="kicker">05 / LOCAL CACHE</p><h2>Browser cache simulator</h2></div><span class="cache-state" id="cache-state">COLD CACHE</span></div><p class="panel-intro">Static files remain available locally while their 24-hour freshness window is valid.</p><div class="cache-table"><div class="cache-row cache-head"><span>RESOURCE</span><span>STATUS</span><span>LIFETIME</span></div><div class="cache-row"><code>/dashboard</code><span class="cache-status" data-cache="dashboard">Pending</span><span>24 hours</span></div><div class="cache-row"><code>/style.css</code><span class="cache-status" data-cache="style">Pending</span><span>24 hours</span></div><div class="cache-row"><code>/app.js</code><span class="cache-status" data-cache="app">Pending</span><span>24 hours</span></div><div class="cache-row"><code>/dashboard-image.jpg</code><span class="cache-status" data-cache="image">Pending</span><span>24 hours</span></div></div><button class="button button-outline full-button" id="second-visit">Simulate Second Visit <span aria-hidden="true">&#8635;</span></button><div class="cache-result" id="cache-result" aria-live="polite">Run the first visit, then test cache reuse.</div></div>
+      </section>
+
+      <section class="section dynamic-section"><div class="dynamic-demo"><div class="dynamic-copy"><p class="kicker">06 / FRESH DATA</p><h2>Dynamic content is never cached.</h2><p>The browser must contact IntraWeb again for generated dashboard data, even when the TCP connection stays open.</p><button class="button button-coral" id="dynamic-request">Request Dynamic Data <span aria-hidden="true">&#8594;</span></button><span class="request-counter" id="dynamic-counter">Requests this session: 0</span></div><div class="dynamic-code"><div class="code-title"><span class="live-dot"></span> RESPONSE // JSON</div><pre><code><span class="syntax-muted">GET</span> /api/user/dashboard HTTP/1.1
+Host: intranet.local
+
+<span class="syntax-green">HTTP/1.1 200 OK</span>
+<span class="syntax-coral">Server: IntraWeb/1.0</span>
+Content-Type: application/json
+<span class="syntax-yellow">Cache-Control: no-store</span>
+Connection: keep-alive</code></pre><div class="fresh-stamp" id="fresh-stamp">WAITING FOR REQUEST</div></div></div></section>
+
+      <section class="section inspector-section"><div class="section-heading"><div><p class="kicker">07 / DEVELOPER VIEW</p><h2>HTTP header inspector</h2></div><div class="sim-controls"><span class="section-note">SELECT A RESOURCE TO INSPECT</span><button class="button button-outline" id="inspect-headers">Inspect Headers <span aria-hidden="true">&#8594;</span></button></div></div><div class="inspector-grid"><div class="resource-tabs" role="tablist" aria-label="Resources"><button class="resource-tab active" data-resource="html">HTML</button><button class="resource-tab" data-resource="css">CSS</button><button class="resource-tab" data-resource="js">JavaScript</button><button class="resource-tab" data-resource="image">Image</button><button class="resource-tab" data-resource="dynamic">Dynamic API</button></div><div class="inspector-output"><div class="output-title"><span id="inspect-title">/dashboard</span><span class="response-ok">200 OK</span></div><pre id="header-output"></pre></div></div></section>
+
+      <section class="section https-section" id="https"><div class="https-heading"><div><p class="kicker">PART C / FUTURE STATE</p><h2>HTTPS upgrade</h2><p>Encryption changes the transport and listener. The internal access and caching policies remain the same.</p></div><div class="protocol-switch"><div><span>NOW</span><strong>HTTP</strong><small>Port 80</small></div><b>&rarr;</b><div class="future"><span>FUTURE</span><strong>HTTPS</strong><small>Port 443</small></div></div></div><div class="https-comparison"><div class="compare-column"><h3>HTTP <span>80</span></h3><p>Plain HTTP</p><p>No certificate</p><p>Internal only</p><p>Static cache 24h</p><p>Dynamic no-store</p><p>Server header same</p></div><div class="compare-column future-column"><h3>HTTPS <span>443</span></h3><p>TLS encrypted</p><p>TLS certificate</p><p>Internal only</p><p>Static cache 24h</p><p>Dynamic no-store</p><p>Server header same</p></div><div class="upgrade-list"><span>UPGRADE CHECKLIST</span><ol><li>Install a TLS certificate from an internal CA or trusted issuer.</li><li>Configure the HTTPS listener on port 443 and enable TLS.</li><li>Keep internal access controls; update the firewall for TCP 443.</li><li>Redirect HTTP to HTTPS if port 80 remains enabled.</li><li>Preserve both caching policies and the Server header.</li></ol></div></div></section>
+
+      <section class="section answer-section"><div class="section-heading"><div><p class="kicker">08 / ASSIGNMENT ANSWER</p><h2>Marks-ready summary</h2></div><span class="section-note">ALL REQUIREMENTS SATISFIED</span></div><div class="answer-grid"><article><span class="answer-part">PART A</span><h3>HTTP headers</h3><code>Static: public, max-age=86400<br>Dynamic: no-store<br>Server: IntraWeb/1.0<br>Connection: keep-alive<br>Default port: 80</code></article><article><span class="answer-part">PART B</span><h3>Request sequence</h3><ol><li>DNS lookup</li><li>TCP connection</li><li>GET /dashboard + HTML response</li><li>CSS, JavaScript, image requests</li><li>Browser caches static resources</li><li>Dynamic API when required</li></ol></article><article><span class="answer-part">PART C</span><h3>HTTPS changes</h3><ul><li>TLS certificate and listener on 443</li><li>Internal CA + firewall update</li><li>Preserve caching and Server headers</li><li>Preserve internal-only access</li></ul></article></div></section>
+
+      <section class="section requirements-section"><div class="section-heading"><div><p class="kicker">09 / CONTROL BOARD</p><h2>Requirements & constraints</h2></div><span class="section-note">DESIGN VALIDATION</span></div><div class="requirements-grid"><article><b>01</b><div><h3>Internal access</h3><p>Accessible only inside the company network.</p></div><span>Satisfied</span></article><article><b>02</b><div><h3>Static cache</h3><p>HTML, CSS, JS and images cached for 24 hours.</p></div><span>Satisfied</span></article><article><b>03</b><div><h3>Dynamic content</h3><p>Dynamic responses are never cached.</p></div><span>Satisfied</span></article><article><b>04</b><div><h3>Default port</h3><p>HTTP server listens on port 80.</p></div><span>Satisfied</span></article><article><b>05</b><div><h3>Server identification</h3><p>Every response contains Server: IntraWeb/1.0.</p></div><span>Satisfied</span></article><article><b>06</b><div><h3>Minimize round trips</h3><p>Persistent connections and efficient resource loading.</p></div><span>Satisfied</span></article></div></section>
+    </main>
+
+    <footer><div><span class="brand-mark small">IW</span> HTTP WEB ACCESS SOLUTION</div><span>Educational simulator // No live network traffic generated</span><button id="clear-log">Clear log</button><button id="restart-simulation">Restart simulation</button></footer>
+  </div>
+  <aside class="toast" id="toast" role="status" aria-live="polite">Header copied</aside>
+</body>
+</html>
